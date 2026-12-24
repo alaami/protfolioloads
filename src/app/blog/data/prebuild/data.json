@@ -1,5 +1,57 @@
 {
-  "navigation": [],
+  "navigation": [
+    {
+      "order": 0,
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "order": 1,
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "order": 2,
+      "label": "Services",
+      "href": "/service-view"
+    },
+    {
+      "order": 3,
+      "label": "Portfolio",
+      "href": "/portfolio"
+    }
+  ],
   "articles": [],
-  "projects": []
+  "projects": [
+    {
+      "slug": "subscription-management",
+      "title": "Subscription management",
+      "description": "Mosttt of the content we consume is moving to digital format, and many companies consume content online. Small businesses are looking for tools to help employees share documents securely.",
+      "date": "2022-06-17",
+      "client": "",
+      "role": "",
+      "stack": [],
+      "body": "Most of the content we consume is moving to digital format, and many companies consume content online. Small businesses are looking for tools to help employees share documents securely.\n\n## The client\nOur client is an information technology support company well established. IT offers hosting services and computer infrastructure.\n\n## Objectif\nClient wants a web application that manage users’ subscription and payment.\n\n## About the Web application\n\nWeb applications provide information about products, list subscription plans and prices, create user profiles, have user dashboards, and manage subscriptions and payments. It also provides a content management system – CMS and a management dashboard for managing users and their subscriptions.\n\n![podcast-g7c9b70c51_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658978771/medium_podcast_g7c9b70c51_1920_28c1ccb63a.jpg)\n\n## Requirements\n- Managing Users \n- Managing Subscription\n- Managing Payment\n- Managing Content (CMS)\n- Displaying Plans\n- Displaying Information (Product, pricing, About-us…)\n- Sign In/Up users\n- Dashboard users Profiles\n- Administrator dashboard\n- Notification and reminders (Quota Limit)\n- User friendly interfaces \n- Contact form\n- Search form\n\n\n## Solution\n\nThe web application is a Single Page Application SPA that uses a serverless CMS application to mange the content, a user management Api, a subscription management Api, an identity management system, a payment Api. It also connected through an Api to the core back-end wich is a the Files sharing management System.\n\n![cloud-ga6376c0bd_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658978836/medium_cloud_ga6376c0bd_1920_8cc2224cbc.jpg)"
+    },
+    {
+      "slug": "task-manager",
+      "title": "Task Manager",
+      "description": "The task manager app will help people to get things done. The goal is to be able to complete the daily to-do list and manage all the important tasks.",
+      "date": "2022-06-17",
+      "client": "",
+      "role": "",
+      "stack": [],
+      "body": "Most of people are overwhelm everyday with tasks. So, they need an app that allows them to write down notes about important tasks that need to be performed. \nThe task manager app will help people to get things done. The goal is to be able to complete the daily to-do list and manage all the important tasks.\nThis a personal project that I choose to strengthen my skills in mobile application development.\n## Goal\nManage ToDo list App.\n## About the App\nRegardless of the purpose of the tasks. The TaskManager app will help you get things done in an organized way, this app can be used for assignments (personal or professional), homework, hobbies, events and more. This app helps you collect, retain, organize, and remember all your upcoming tasks .\n\n## The research\nDuring my past interviews I have been asked about the way I managed my daily task. Whenever I start a new job, I looked for tools to make my daily task organized in order to establish priorities and deadlines, and follow up on advancement to ensure delivering my tasks on time. I’ve been looking for a tool that will be useful for my daily personal and professional tasks, then I came up with the idea of building a mobile app.\n## Requirements\n- Manaing Task (CRUD)\n- Organizing Tasks\n- Giving Priority\n- Deadlines and reminders\n- Easy to use and good design\n- Task Domain (personal and professional)\n- Tasks Category\n- Memorized Tasks\n\n## User research\nI used this approach to collect and  analyze  information received from real users. I started a user survey process to validate my assumptions.\n\n![assessment-g10b40b2db_1280.png](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872153/medium_assessment_g10b40b2db_1280_36b121dd01.png)\n\n- Do you write down your to do list?  \n- What do you think of managing tasks?\n- What do you use to manage tasks, an App or papers ? \n- What app do you use for To Do list and why?\n- What do you think about a To do App? What do you like to have as features?\n- How do you react when you get things done?\n- How do you react when you forget to do something?\n\n## Visual Design\n\nI usually make a prototype of each screen of my app. It helps building the application easy.\n\n## Clean Architecture\nThe goal of a clean architecture is  separation of concerns. This separation is achieved by splitting the app into layers. Each has at least one layer for business rules and one for interfaces. This architectural style creates apps that are easy to test, maintain, and evolve.\n\nsource: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html\n![clean.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872430/medium_clean_b3b4b4f7d8.jpg)"
+    },
+    {
+      "slug": "single-sign-on-sso",
+      "title": "Single Sign On - SSO",
+      "description": "Single sign-on (SSO) makes it easier to centrally manage access to multiple accounts, web apps, and mobile apps, giving users  single sign-on access to all  assigned accounts and apps from one place.",
+      "date": "2022-07-30",
+      "client": "",
+      "role": "",
+      "stack": [],
+      "body": "Single sign-on (SSO) makes it easier to centrally manage access to multiple accounts, web apps, and mobile apps, giving users  single sign-on access to all  assigned accounts and apps from one place. It permits users to tape one username and password to access multiple applications.\n\n![log-in-g71f205ba8_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1659133226/medium_log_in_g71f205ba8_1920_35e05b7460.jpg)\n\nThe projects consist in configuring and administering an access management solution and offering authentication (SSO) and an identity federation for the applications.\n\n## The client\nSmall, medium and large businesses.\n\n## Objectives\nUsers prompted for credentials once can access multiple applications \n\n-  Save time and effort \n-  Less passwords to remember. \n-  Prevent security attacks (phishing). \n-  Reduce operating costs \n-  Access control \n-  Granular audit \n-  Great user experience \n-  Fewer password recovery support tickets  \n \n \n![registration-g863050404_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1659133386/medium_registration_g863050404_1920_b8d8262001.jpg)\n \n## Challenges\n- Single point of failure. Users will not be able to access the resource if it stops functioning. \n- If an authenticated user is granted access to multiple applications, their credentials may become available to other users for misuse. To better protect your credentials, SSO should be combined with other authentication methods.\n\nAbout the SSO Solution\n\nThe goal of this project is to realize the security benefits of user authentication and to strengthen authentication with the help of multi-factors. At the beginning of this project, some analysis from existing documents (architecture documents, studies, etc.). Then, I elaborated a plan  which consists in collecting information on each application to be migrated, in analyzing its documentation, in configuring the access management solution and in testing the migration as well as in realizing the documentation of the migration. To carry out this plan, templates are created to define the chosen approach (different phases of the plan), to collect information on the applications to be migrated and to document the different stages of the migration and the tests. \n\nFor some applications recommendation documents are elaborated to propose alternatives solutions, their impacts and recommended solutions. I developed access managment services on the application side to adapt the applications to this solution."
+    }
+  ]
 }
