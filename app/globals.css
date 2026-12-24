@@ -137,12 +137,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-aside { position: sticky; top: 7rem; border-top: 1px solid color-mix(in srgb, var(--color-foreground) 20%, transparent); padding-top: 1rem; }
 .detail-aside p { color: var(--color-muted); font-size: 0.9rem; }
 .detail-aside .tag-list { margin-top: 1.4rem; }
-.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; padding-bottom: 6rem; }
+.about-page { padding-bottom: 5rem; }
+.about-page-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; }
+.about-page-topline .eyebrow { margin: 0; }
+.about-language-switcher { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid color-mix(in srgb, var(--color-foreground) 16%, transparent); border-radius: 999px; padding: 0.2rem; }
+.about-language-switcher a { min-width: 2.6rem; border-radius: 999px; padding: 0.35rem 0.55rem; color: var(--color-muted); font-family: var(--font-geist-mono), monospace; font-size: 0.75rem; text-align: center; text-decoration: none; }
+.about-language-switcher a[aria-current="page"] { background: var(--color-brand); color: var(--color-background); }
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.7fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+.about-hero:not(.has-cover) { grid-template-columns: 1fr; }
+.about-hero .page-intro { padding-block: clamp(3rem, 7vw, 6rem) 3.5rem; }
+.about-cover { margin: 0; overflow: hidden; border-radius: 1rem; }
+.about-cover img { display: block; width: 100%; max-height: 30rem; object-fit: cover; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; padding-bottom: 4rem; }
 .about-copy { max-width: 48rem; color: var(--color-muted); font-size: 1.05rem; }
 .about-copy h2 { color: var(--color-foreground); font-size: 1.5rem; letter-spacing: -0.04em; }
-.contact-panel { border-radius: 1rem; background: var(--color-brand); padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--color-background); }
-.contact-panel p { color: color-mix(in srgb, var(--color-background) 82%, transparent); }
-.contact-panel a { display: inline-block; margin-top: 0.6rem; font-weight: 650; }
+.about-feature-panel { border-radius: 1rem; background: var(--color-brand); padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--color-background); }
+.about-feature-panel h2 { margin-top: 0; font-size: 1.35rem; letter-spacing: -0.04em; }
+.about-feature-panel ul { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.about-feature-panel li { border-top: 1px solid color-mix(in srgb, var(--color-background) 28%, transparent); padding-top: 0.8rem; }
+.about-feature-panel li p { margin: 0.35rem 0 0; color: color-mix(in srgb, var(--color-background) 82%, transparent); font-size: 0.92rem; }
+.about-clients { border-top: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent); padding-top: 2rem; }
+.about-client-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 2rem; }
+.about-client-list img { width: auto; max-width: min(12rem, 36vw); height: auto; max-height: 5rem; object-fit: contain; }
 .site-footer { border-top: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 2rem; }
 .footer-inner p { margin: 0; color: var(--color-muted); font-size: 0.85rem; }
@@ -163,6 +179,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .approach-grid { grid-template-columns: 1fr; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-aside { position: static; order: -1; }
+  .about-hero { grid-template-columns: 1fr; gap: 0; }
+  .about-hero .page-intro { padding-bottom: 2rem; }
+  .about-cover { margin-bottom: 2.5rem; }
   .about-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
