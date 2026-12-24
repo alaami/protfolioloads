@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { BlogBrowser } from '@/components/blog-browser'
-import { cms } from '@/lib/cms'
+import { getJournalPosts } from '@/lib/site-content'
 
 export const metadata: Metadata = {
   title: 'Journal',
@@ -8,16 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogPage() {
-  const posts = (await cms.getEntries('blog'))
-    .filter((post) => post.data.status === 'published')
-    .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)))
-    .map((post) => ({
-      slug: post.slug,
-      title: post.title,
-      description: post.data.description,
-      date: String(post.data.date),
-      category: post.data.category,
-    }))
+  const posts = await getJournalPosts()
 
   return (
     <main id="main-content" className="container">

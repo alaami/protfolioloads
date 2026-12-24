@@ -1,18 +1,13 @@
 import Link from 'next/link'
-import { cms } from '@/lib/cms'
+import { getJournalPosts, getPortfolioProjects } from '@/lib/site-content'
 
 export default async function HomePage() {
   const [allProjects, allPosts] = await Promise.all([
-    cms.getEntries('projects'),
-    cms.getEntries('blog'),
+    getPortfolioProjects(),
+    getJournalPosts(),
   ])
-  const projects = allProjects
-    .filter((project) => project.data.status === 'published')
-    .slice(0, 3)
-  const posts = allPosts
-    .filter((post) => post.data.status === 'published')
-    .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)))
-    .slice(0, 2)
+  const projects = allProjects.slice(0, 3)
+  const posts = allPosts.slice(0, 2)
 
   return (
     <main id="main-content">
@@ -51,10 +46,10 @@ export default async function HomePage() {
                   <span aria-hidden="true" className="text-link">↗</span>
                 </div>
                 <div>
-                  <p className="mono-label">{project.data.client || 'Product development'}</p>
+                  <p className="mono-label">{project.client || 'Product development'}</p>
                   <h3>{project.title}</h3>
-                  <p>{project.data.description}</p>
-                  {project.data.tags?.length ? <ul className="tag-list">{project.data.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
+                  <p>{project.description}</p>
+                  {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
                 </div>
               </Link>
             ))}
@@ -89,8 +84,8 @@ export default async function HomePage() {
               {posts.map((post) => (
                 <Link className="article-card" href={`/blog/${post.slug}`} key={post.slug}>
                   <div>
-                    <div className="article-meta"><span className="article-category">{post.data.category}</span><time dateTime={String(post.data.date)}>{String(post.data.date)}</time></div>
-                    <h2>{post.title}</h2><p>{post.data.description}</p>
+                    <div className="article-meta"><span className="article-category">{post.category}</span><time dateTime={String(post.date)}>{String(post.date)}</time></div>
+                    <h2>{post.title}</h2><p>{post.description}</p>
                   </div>
                   <span aria-hidden="true" className="text-link">Read article ↗</span>
                 </Link>

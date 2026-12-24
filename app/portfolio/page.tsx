@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { cms } from '@/lib/cms'
+import { getPortfolioProjects } from '@/lib/site-content'
 
 export const metadata: Metadata = {
   title: 'Selected work',
@@ -8,9 +8,7 @@ export const metadata: Metadata = {
 }
 
 export default async function PortfolioPage() {
-  const projects = (await cms.getEntries('projects'))
-    .filter((project) => project.data.status === 'published')
-    .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)))
+  const projects = await getPortfolioProjects()
 
   return (
     <main id="main-content" className="container">
@@ -26,10 +24,10 @@ export default async function PortfolioPage() {
               <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
                 <div className="project-card-top"><span className="project-index">{String(index + 1).padStart(2, '0')}</span><span aria-hidden="true" className="text-link">↗</span></div>
                 <div>
-                  <p className="mono-label">{project.data.client || 'Product development'}</p>
+                  <p className="mono-label">{project.client || 'Product development'}</p>
                   <h2>{project.title}</h2>
-                  <p>{project.data.description}</p>
-                  {project.data.tags?.length ? <ul className="tag-list">{project.data.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
+                  <p>{project.description}</p>
+                  {project.stack?.length ? <ul className="tag-list">{project.stack.map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
                 </div>
               </Link>
             ))}

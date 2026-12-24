@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node src/functions/preBuildScripts/preBuildDev.js",
     "dev": "next dev --hostname 0.0.0.0",
+    "prebuild": "node src/functions/preBuildScripts/preBuildProd.js",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",

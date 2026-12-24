@@ -1,3 +1,6 @@
-const {preBuildProduction} = require("./preBuildUtilities.js")
+const { preBuildProduction } = require('./preBuildUtilities.js')
 
-preBuildProduction();
+preBuildProduction().catch((error) => {
+  console.error(error.message)
+  process.exitCode = 1
+})

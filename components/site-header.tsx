@@ -1,12 +1,9 @@
 import Link from 'next/link'
+import { getNavigationItems } from '@/lib/site-content'
 
-const links = [
-  { href: '/portfolio', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Journal' },
-]
+export async function SiteHeader() {
+  const links = getNavigationItems()
 
-export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
