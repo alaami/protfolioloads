@@ -1,10 +1,13 @@
 import Link from 'next/link'
+import { HomeServices } from '@/components/home-services'
+import { getServices } from '@/lib/services'
 import { getJournalPosts, getPortfolioProjects } from '@/lib/site-content'
 
 export default async function HomePage() {
-  const [allProjects, allPosts] = await Promise.all([
+  const [allProjects, allPosts, services] = await Promise.all([
     getPortfolioProjects(),
     getJournalPosts(),
+    getServices(),
   ])
   const projects = allProjects.slice(0, 3)
   const posts = allPosts.slice(0, 2)
@@ -20,7 +23,7 @@ export default async function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="button" href="/portfolio">Explore selected work <span aria-hidden="true">↗</span></Link>
-            <a className="button button-secondary" href="mailto:info@loadstartech.com">Start a conversation</a>
+            <Link className="button button-secondary" href="/contact">Start a conversation</Link>
           </div>
         </div>
         <div className="portrait-wrap">
@@ -28,6 +31,8 @@ export default async function HomePage() {
           <div className="portrait-note"><strong>12+ years</strong>building and improving digital products</div>
         </div>
       </section>
+
+      <HomeServices services={services} />
 
       <section aria-labelledby="work-title" className="section">
         <div className="container">

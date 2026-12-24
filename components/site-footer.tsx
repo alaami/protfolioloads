@@ -8,7 +8,7 @@ export function SiteFooter() {
         <nav aria-label="Footer navigation" className="footer-links">
           <Link href="/portfolio">Selected work</Link>
           <Link href="/blog">Journal</Link>
-          <a href="mailto:info@loadstartech.com">Email</a>
+          <Link href="/contact">Contact</Link>
         </nav>
       </div>
     </footer>

@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
   --color-background: #f6f8f7;
-  --color-foreground: #152422;
-  --color-muted: #57645e;
-  --color-brand: #0c5b4d;
-  --color-accent: #d3f074;
+  --color-foreground: #172521;
+  --color-muted: #53645d;
+  --color-brand: #35675c;
+  --color-accent: #dce8dd;
   --font-sans: 'Geist';
   --font-mono: 'Geist Mono';
   --font-serif: 'Geist';
@@ -189,8 +189,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   :root { --page-gutter: 1.1rem; }
   .header-inner { align-items: center; gap: 0.75rem; }
   .primary-nav { gap: 0.7rem; }
-  .primary-nav a:not(.nav-contact) { font-size: 0.77rem; }
-  .brand { font-size: 0.87rem; }
+  .primary-nav a:not([href="/portfolio"]):not(.nav-contact) { display: none; }
+  .primary-nav a[href="/portfolio"] { font-size: 0.77rem; }
+  .brand { font-size: 0.87rem; white-space: nowrap; }
   .brand-mark { width: 1.85rem; }
   .nav-contact { padding: 0.45rem 0.7rem; font-size: 0.8rem !important; }
   .section-heading { align-items: flex-start; flex-direction: column; }
@@ -202,4 +203,55 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.services-section { background: color-mix(in srgb, var(--color-accent) 24%, var(--color-background)); }
+.services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.service-card { min-height: 13rem; border: 1px solid color-mix(in srgb, var(--color-brand) 20%, transparent); border-radius: 1rem; background: var(--color-background); padding: clamp(1.25rem, 2.5vw, 2rem); }
+.service-label { margin: 0 0 2.4rem; color: var(--color-brand); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.service-card h3 { margin: 0 0 0.65rem; font-size: clamp(1.25rem, 2vw, 1.65rem); font-weight: 560; letter-spacing: -0.045em; line-height: 1.15; }
+.service-description { margin: 0; color: var(--color-muted); font-size: 0.94rem; }
+.services-empty { display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-top: 1px solid color-mix(in srgb, var(--color-brand) 24%, transparent); padding-top: 1.5rem; color: var(--color-muted); }
+.services-empty p { max-width: 40rem; margin: 0; }
+.contact-page { padding-bottom: clamp(4rem, 9vw, 7rem); }
+.contact-intro { padding-bottom: 2.5rem; }
+.contact-intro h1 { max-width: 12ch; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(17rem, 0.75fr); align-items: start; gap: clamp(1.5rem, 5vw, 4rem); }
+.contact-form-panel { border: 1px solid color-mix(in srgb, var(--color-foreground) 14%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--color-background) 74%, var(--color-accent)); padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+.contact-panel-heading { margin-bottom: 2rem; }
+.contact-panel-heading .eyebrow { margin-top: 0; }
+.contact-panel-heading h2 { max-width: 17ch; margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 540; letter-spacing: -0.055em; line-height: 1.1; }
+.contact-form { display: grid; gap: 1.2rem; }
+.form-fields-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.form-field { display: grid; gap: 0.45rem; color: var(--color-foreground); font-size: 0.9rem; font-weight: 600; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 3rem; border: 1px solid color-mix(in srgb, var(--color-foreground) 22%, transparent); border-radius: 0.55rem; background: var(--color-background); padding: 0.75rem 0.85rem; color: var(--color-foreground); font: inherit; font-weight: 400; }
+.form-field textarea { min-height: 9rem; resize: vertical; }
+.form-field input:focus-visible, .form-field select:focus-visible, .form-field textarea:focus-visible { outline-color: var(--color-brand); }
+.form-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.form-note, .contact-response-note { max-width: 25rem; margin: 0; color: var(--color-muted); font-size: 0.82rem; }
+.form-status { min-height: 1.5rem; margin: 0; color: var(--color-muted); font-size: 0.88rem; }
+.form-status a { color: var(--color-brand); font-weight: 650; }
+.contact-help { overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-brand) 18%, transparent); border-radius: 1rem; background: color-mix(in srgb, var(--color-accent) 44%, var(--color-background)); }
+.contact-portrait { margin: 0; overflow: hidden; }
+.contact-portrait img { display: block; width: 100%; max-height: 22rem; aspect-ratio: 1.45; object-fit: cover; object-position: center 28%; }
+.contact-help-copy { padding: clamp(1.25rem, 3vw, 2rem); }
+.contact-help-copy .eyebrow { margin-top: 0; }
+.contact-help-copy h2 { max-width: 16ch; margin: 0.5rem 0 0.8rem; font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 540; letter-spacing: -0.05em; line-height: 1.1; }
+.contact-help-copy > p:not(.eyebrow) { color: var(--color-muted); font-size: 0.94rem; }
+.contact-email { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--color-brand); font-weight: 650; text-decoration-thickness: 1px; }
+.contact-response-note { margin-top: 0.65rem; }
+.contact-help-copy .text-link { margin-top: 1.4rem; }
+@media (max-width: 760px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: auto; }
+  .service-label { margin-bottom: 1.4rem; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-help { display: grid; grid-template-columns: minmax(10rem, 0.85fr) minmax(0, 1.15fr); }
+  .contact-portrait img { height: 100%; max-height: none; aspect-ratio: auto; object-position: center top; }
+}
+@media (max-width: 520px) {
+  .services-empty { align-items: flex-start; flex-direction: column; }
+  .form-fields-row { grid-template-columns: 1fr; }
+  .contact-help { grid-template-columns: 1fr; }
+  .contact-portrait img { max-height: 18rem; aspect-ratio: 1.5; object-position: center 25%; }
 }

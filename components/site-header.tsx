@@ -19,7 +19,7 @@ export async function SiteHeader() {
               <a href={link.href} key={link.href}>{link.label}</a>
             )
           ))}
-          <a className="nav-contact" href="mailto:info@loadstartech.com">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+          <Link className="nav-contact" href="/contact">Let&apos;s talk <span aria-hidden="true">↗</span></Link>
         </nav>
       </div>
     </header>
