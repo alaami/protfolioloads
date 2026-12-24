@@ -1,74 +1,25 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "loadstar-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@emotion/react": "^11.10.5",
-    "@emotion/styled": "^11.10.5",
-    "@fontsource/monda": "^5.0.3",
-    "@fontsource/roboto": "^4.5.8",
-    "@mui/icons-material": "^5.10.9",
-    "@mui/material": "^5.10.11",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^12.1.5",
-    "@testing-library/user-event": "^13.5.0",
-    "axios": "^0.26.1",
-    "browserslist": "^4.21.5",
-    "dotenv": "^16.0.3",
-    "isomorphic-unfetch": "^3.0.0",
-    "moment": "^2.29.4",
-    "next": "^12.3.1",
-    "next-i18next": "^6.0.2",
-    "qs": "^6.11.0",
-    "react": "^18.2.0",
-    "react-country-flag": "^3.0.2",
-    "react-dom": "^18.2.0",
-    "react-elastic-carousel": "^0.11.5",
-    "react-helmet": "^6.1.0",
-    "react-markdown": "^8.0.3",
-    "react-moment": "^1.1.2",
-    "react-redux": "^8.0.4",
-    "redux": "^4.2.0",
-    "redux-thunk": "^2.4.1",
-    "rehype-raw": "^6.1.1",
-    "styled-components": "^6.0.0-rc.3",
-    "web-vitals": "^2.1.4"
-  },
   "scripts": {
-    "predev": "node src/functions/preBuildScripts/preBuildDev.js",
-    "dev": "next dev",
-    "prebuild": "node src/functions/preBuildScripts/preBuildDev.js",
-    "build": "next build && next export",
-    "start": "next start"
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "cms": "v0-cms start --no-open --port 3030"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "v0-cms": "0.2.2",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "18.8.5",
-    "@types/qs": "^6.9.7",
-    "@types/react-dom": "^18.0.8",
-    "@types/react-helmet": "^6.1.5",
-    "@typescript-eslint/eslint-plugin": "^5.41.0",
-    "@typescript-eslint/parser": "^5.41.0",
-    "eslint": "^8.26.0",
-    "eslint-plugin-react": "^7.31.10",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "typescript": "^4.8.4"
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.1.2"
   }
 }
