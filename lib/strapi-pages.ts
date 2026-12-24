@@ -134,33 +134,27 @@ export async function getAboutPage(locale: 'en-CA' | 'fr-CA'): Promise<StrapiAbo
   const backendUrl = getBackendUrl()
   if (!backendUrl) return null
 
-  try {
-    const url = new URL('/api/pages', backendUrl)
-    url.searchParams.set('filters[slug][$eq]', 'about')
-    url.searchParams.set('locale', locale)
-    url.searchParams.set(
-      'populate',
-      'blocks.servicecard.image,blocks.sectionHeader,blocks.files,blocks.action,cover,seo,pageSettings',
-    )
+  const url = new URL('/api/about', backendUrl)
+  url.searchParams.set('populate', '*')
+  url.searchParams.set('locale', locale)
 
-    const token = process.env.CMS_API_TOKEN
-    const response = await fetch(url, {
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-      next: { revalidate: 300 },
-    })
-    if (!response.ok) return null
-
-    const payload: unknown = await response.json()
-    const data = isRecord(payload) ? payload.data : null
-    const entries = Array.isArray(data) ? data : data ? [data] : []
-
-    for (const entry of entries) {
-      const page = normalizePage(entry, locale)
-      if (page) return page
-    }
-
-    return null
-  } catch {
-    return null
+  const token = process.env.CMS_API_TOKEN
+  const response = await fetch(url, {
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    next: { revalidate: 300 },
+  })
+  if (!response.ok) {
+    throw new Error(`Strapi about page request failed (${response.status}): ${response.statusText}`)
   }
+
+  const payload: unknown = await response.json()
+  const data = isRecord(payload) ? payload.data : null
+  const entries = Array.isArray(data) ? data : data ? [data] : []
+
+  for (const entry of entries) {
+    const page = normalizePage(entry, locale)
+    if (page) return page
+  }
+
+  return null
 }
