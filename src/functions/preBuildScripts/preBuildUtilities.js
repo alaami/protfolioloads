@@ -130,6 +130,23 @@ async function preBuild() {
         console.info('CMS_API_URL is not set; keeping the local v0-cms content source.')
         return
     }
+  if (!configuredUrl) {
+    try {
+      const currentData = JSON.parse(fs.readFileSync(outputPath, 'utf8'))
+      if (currentData.source === 'strapi') {
+        fs.writeFileSync(outputPath, `${JSON.stringify({
+          source: 'v0-cms',
+          navigation: [],
+          articles: [],
+          projects: [],
+        }, null, 2)}\n`, 'utf8')
+      }
+    } catch {
+      // An absent or invalid generated snapshot should not block the Markdown fallback.
+    }
+    console.info('CMS_API_URL is not set; using the local v0-cms content source.')
+    return
+  }
 
     let baseUrl
     try {
@@ -144,11 +161,12 @@ async function preBuild() {
         fetchCollection(baseUrl, 'projects', ['image', 'cover', 'blocks.files', 'blocks.buttons']),
     ])
 
-    const data = {
-        navigation: normalizeNavigation(menus),
-        articles: normalizeArticles(articles),
-        projects: normalizeProjects(projects),
-    }
+  const data = {
+    source: 'strapi',
+    navigation: normalizeNavigation(menus),
+    articles: normalizeArticles(articles),
+    projects: normalizeProjects(projects),
+  }
 
     fs.mkdirSync(path.dirname(outputPath), { recursive: true })
     fs.writeFileSync(outputPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8')

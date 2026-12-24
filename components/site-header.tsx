@@ -13,7 +13,11 @@ export async function SiteHeader() {
         </Link>
         <nav aria-label="Main navigation" className="primary-nav">
           {links.map((link) => (
-            <Link href={link.href} key={link.href}>{link.label}</Link>
+            link.href.startsWith('/') && !link.href.startsWith('//') ? (
+              <Link href={link.href} key={link.href}>{link.label}</Link>
+            ) : (
+              <a href={link.href} key={link.href}>{link.label}</a>
+            )
           ))}
           <a className="nav-contact" href="mailto:info@loadstartech.com">Let&apos;s talk <span aria-hidden="true">↗</span></a>
         </nav>
