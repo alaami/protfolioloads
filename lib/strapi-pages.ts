@@ -135,7 +135,9 @@ export async function getAboutPage(locale: 'en-CA' | 'fr-CA'): Promise<StrapiAbo
   if (!backendUrl) return null
 
   const url = new URL('/api/about', backendUrl)
-  url.searchParams.set('populate', '*')
+  url.searchParams.set('populate[blocks][populate]', '*')
+  url.searchParams.set('populate[cover]', '*')
+  url.searchParams.set('populate[seo]', '*')
   url.searchParams.set('locale', locale)
 
   const token = process.env.CMS_API_TOKEN

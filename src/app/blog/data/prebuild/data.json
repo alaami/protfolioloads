@@ -1,4 +1,5 @@
 {
+  "source": "strapi",
   "navigation": [
     {
       "order": 0,
@@ -21,12 +22,21 @@
       "href": "/portfolio"
     }
   ],
-  "articles": [],
+  "articles": [
+    {
+      "slug": "test",
+      "title": "test",
+      "description": "That's an article test",
+      "date": "2026-12-24",
+      "category": "Notes",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    }
+  ],
   "projects": [
     {
       "slug": "subscription-management",
       "title": "Subscription management",
-      "description": "Mosttt of the content we consume is moving to digital format, and many companies consume content online. Small businesses are looking for tools to help employees share documents securely.",
+      "description": "Most of the content we consume is moving to digital format, and many companies consume content online. Small businesses are looking for tools to help employees share documents securely.",
       "date": "2022-06-17",
       "client": "",
       "role": "",

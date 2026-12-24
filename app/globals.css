@@ -151,11 +151,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; padding-bottom: 4rem; }
 .about-copy { max-width: 48rem; color: var(--color-muted); font-size: 1.05rem; }
 .about-copy h2 { color: var(--color-foreground); font-size: 1.5rem; letter-spacing: -0.04em; }
-.about-feature-panel { border-radius: 1rem; background: var(--color-brand); padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--color-background); }
-.about-feature-panel h2 { margin-top: 0; font-size: 1.35rem; letter-spacing: -0.04em; }
-.about-feature-panel ul { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
-.about-feature-panel li { border-top: 1px solid color-mix(in srgb, var(--color-background) 28%, transparent); padding-top: 0.8rem; }
-.about-feature-panel li p { margin: 0.35rem 0 0; color: color-mix(in srgb, var(--color-background) 82%, transparent); font-size: 0.92rem; }
+.about-sidebar { display: grid; gap: 1.5rem; }
+.about-feature-panel, .about-contact-panel { border-radius: 1rem; background: var(--color-brand); padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--color-background); }
+.about-feature-panel h2, .about-contact-panel h2 { margin-top: 0; font-size: 1.35rem; letter-spacing: -0.04em; }
+.about-feature-panel ul, .about-contact-panel ul { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.about-feature-panel li, .about-contact-panel li { border-top: 1px solid color-mix(in srgb, var(--color-background) 28%, transparent); padding-top: 0.8rem; }
+.about-feature-panel li p, .about-contact-panel li p { margin: 0.35rem 0 0; color: color-mix(in srgb, var(--color-background) 82%, transparent); font-size: 0.92rem; }
 .about-clients { border-top: 1px solid color-mix(in srgb, var(--color-foreground) 12%, transparent); padding-top: 2rem; }
 .about-client-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 2rem; }
 .about-client-list img { width: auto; max-width: min(12rem, 36vw); height: auto; max-height: 5rem; object-fit: contain; }

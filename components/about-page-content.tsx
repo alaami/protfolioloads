@@ -18,6 +18,9 @@ function LanguageLinks({ locale }: { locale: 'en-CA' | 'fr-CA' }) {
 }
 
 export function AboutPageContent({ page, locale }: AboutPageContentProps) {
+  const quoteBlock = page?.blocks[0]?.body
+    ? page.blocks[0]
+    : page?.blocks.find((block) => block.body)
   const bodyBlock = page?.blocks[1]?.body
     ? page.blocks[1]
     : page?.blocks.find((block) => block.body)
@@ -28,6 +31,7 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
     ? page.blocks[5]
     : page?.blocks.find((block) => block.files.length)
   const coverUrl = getStrapiAssetUrl(page?.cover ?? null)
+  console.log('AboutPageContent', { featuresBlock, clientBlock, coverUrl })
 
   if (!page) {
     return (
@@ -44,14 +48,15 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
     <main id="main-content" className="container about-page" lang={locale}>
       <div className="about-page-topline">
         <span className="eyebrow">{page.seo?.metaTitle || page.title}</span>
-        <LanguageLinks locale={locale} />
+        {/*<LanguageLinks locale={locale} />*/}
       </div>
 
+      <header className="page-intro">
+        <h1 className="font-serif">{quoteBlock?.title}</h1>
+        <p>{quoteBlock?.body}</p>
+      </header>
       <section className={`about-hero${coverUrl ? ' has-cover' : ''}`}>
-        <header className="page-intro">
-          <h1 className="font-serif">{page.title}</h1>
-        </header>
-        {coverUrl && page.cover && (
+        {/* {coverUrl && page.cover && (
           <figure className="about-cover">
             <Image
               alt={page.cover.alternativeText || page.title}
@@ -61,7 +66,7 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
               width={page.cover.width || 1200}
             />
           </figure>
-        )}
+        )}*/}
       </section>
 
       <div className="about-grid">
@@ -69,19 +74,28 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
           {bodyBlock?.body ? <ReactMarkdown>{bodyBlock.body}</ReactMarkdown> : null}
         </article>
 
-        {featuresBlock && featuresBlock.servicecards.length > 0 && (
+        <div className="about-sidebar">
+          {featuresBlock && featuresBlock.servicecards.length > 0 && (
+            <aside className="about-contact-panel">
+              {featuresBlock.title && <h2>{featuresBlock.title}</h2>}
+              <ul>
+                {featuresBlock.servicecards.map((service, index) => (
+                  <li key={`${service.title}-${index}`}>
+                    <strong>{service.title}</strong>
+                    {service.description && <p>{service.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
           <aside className="about-feature-panel">
-            {featuresBlock.title && <h2>{featuresBlock.title}</h2>}
-            <ul>
-              {featuresBlock.servicecards.map((service, index) => (
-                <li key={`${service.title}-${index}`}>
-                  <strong>{service.title}</strong>
-                  {service.description && <p>{service.description}</p>}
-                </li>
-              ))}
-            </ul>
+            <p className="mono-label">Have a project in mind?</p>
+            <h2>Let&apos;s talk through it.</h2>
+            <p>Share what you&apos;re building, where you&apos;re stuck or what you&apos;d like to improve.</p>
+            <a href="mailto:info@loadstartech.com">info@loadstartech.com ↗</a>
           </aside>
-        )}
+        </div>
       </div>
 
       {clientBlock && clientBlock.files.length > 0 && (
