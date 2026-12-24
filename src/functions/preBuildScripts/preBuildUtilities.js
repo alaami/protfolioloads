@@ -127,7 +127,20 @@ async function preBuild() {
   const configuredUrl = process.env.CMS_API_URL
 
   if (!configuredUrl) {
-    console.info('CMS_API_URL is not set; keeping the local v0-cms content source.')
+    try {
+      const currentData = JSON.parse(fs.readFileSync(outputPath, 'utf8'))
+      if (currentData.source === 'strapi') {
+        fs.writeFileSync(outputPath, `${JSON.stringify({
+          source: 'v0-cms',
+          navigation: [],
+          articles: [],
+          projects: [],
+        }, null, 2)}\n`, 'utf8')
+      }
+    } catch {
+      // An absent or invalid generated snapshot should not block the Markdown fallback.
+    }
+    console.info('CMS_API_URL is not set; using the local v0-cms content source.')
     return
   }
 
@@ -145,6 +158,7 @@ async function preBuild() {
   ])
 
   const data = {
+    source: 'strapi',
     navigation: normalizeNavigation(menus),
     articles: normalizeArticles(articles),
     projects: normalizeProjects(projects),

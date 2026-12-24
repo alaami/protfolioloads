@@ -28,13 +28,14 @@ type NavigationItem = {
 }
 
 type StrapiContent = {
+  source?: 'strapi' | 'v0-cms'
   navigation: NavigationItem[]
   articles: JournalPost[]
   projects: PortfolioProject[]
 }
 
 const strapiContent = generatedContent as unknown as StrapiContent
-const useStrapiContent = Boolean(process.env.CMS_API_URL)
+const useStrapiContent = strapiContent.source === 'strapi'
 const fallbackNavigation = [
   { label: 'Work', href: '/portfolio' },
   { label: 'About', href: '/about' },
@@ -91,15 +92,23 @@ export async function getPortfolioProject(slug: string): Promise<PortfolioProjec
   return (await getPortfolioProjects()).find((project) => project.slug === slug)
 }
 
+function isSafeNavigationHref(href: string) {
+  if (href.startsWith('/') && !href.startsWith('//') && !href.includes('\\')) return true
+
+  try {
+    const url = new URL(href)
+    return ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)
+  } catch {
+    return false
+  }
+}
+
 export function getNavigationItems() {
   if (!useStrapiContent) return fallbackNavigation
 
-  const allowedPaths = new Set(['/about', '/portfolio'])
   const links = strapiContent.navigation
-    .filter((item) => allowedPaths.has(item.href))
-    .map((item) => ({ label: item.label, href: item.href }))
-  const journal = { label: 'Journal', href: '/blog' }
+    .filter((item) => item.label.trim() && isSafeNavigationHref(item.href))
+    .map((item) => ({ label: item.label.trim(), href: item.href.trim() }))
 
-  if (!links.some((item) => item.href === journal.href)) links.push(journal)
   return links.length ? links : fallbackNavigation
 }
