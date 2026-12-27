@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s — Loadstar Tech',
   },
   description:
-    'Independent full-stack web and mobile development for teams building useful digital products. Based in Ontario, Canada.',
+    'Independent full-stack web and mobile development for teams building useful digital products. Based in Canada.',
   applicationName: 'Loadstar Tech',
   openGraph: {
     type: 'website',

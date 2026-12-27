@@ -36,6 +36,7 @@ export async function getServices(): Promise<PortfolioService[]> {
 
   try {
     const url = new URL('/api/services', backendUrl)
+    url.searchParams.set('sort[0]', 'flag:asc')
     const token = process.env.CMS_API_TOKEN
     const response = await fetch(url, {
       headers: token ? { Authorization: `Bearer ${token}` } : undefined,

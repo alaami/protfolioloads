@@ -2,13 +2,16 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ContactForm } from '@/components/contact-form'
+import { getContactTopics } from '@/lib/contact-topics'
 
 export const metadata: Metadata = {
   title: 'Let’s talk',
   description: 'Tell Loadstar Tech what you are building, improving, or figuring out. Start a conversation about your next digital product.',
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const topics = await getContactTopics()
+
   return (
     <main className="container contact-page" id="main-content">
       <header className="page-intro contact-intro">
@@ -23,12 +26,12 @@ export default function ContactPage() {
             <p className="eyebrow font-mono">Tell me about it</p>
             <h2 id="contact-form-title">What can I help you move forward?</h2>
           </div>
-          <ContactForm />
+          <ContactForm topics={topics} />
         </section>
 
         <aside aria-labelledby="contact-help-title" className="contact-help">
           <figure className="contact-portrait">
-            <Image alt="Loadstar Tech founder, ready to discuss your project" height={880} src="/images/bio.png" width={733} />
+            <Image alt="Loadstar Tech founder, ready to discuss your project" height={1024} src="/images/contact.png" width={1536} />
           </figure>
           <div className="contact-help-copy">
             <p className="eyebrow font-mono">Not sure where to begin?</p>

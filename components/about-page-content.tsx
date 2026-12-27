@@ -1,20 +1,10 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
-import { getStrapiAssetUrl, type StrapiAboutPage } from '@/lib/strapi-pages'
+import { getStrapiAssetUrl, type StrapiPage } from '@/lib/strapi-pages'
 
 type AboutPageContentProps = {
-  page: StrapiAboutPage | null
+  page: StrapiPage | null
   locale: 'en-CA' | 'fr-CA'
-}
-
-function LanguageLinks({ locale }: { locale: 'en-CA' | 'fr-CA' }) {
-  return (
-    <nav aria-label={locale === 'fr-CA' ? 'Langue' : 'Language'} className="about-language-switcher">
-      <Link aria-current={locale === 'en-CA' ? 'page' : undefined} href="/about?lang=en-CA">EN</Link>
-      <Link aria-current={locale === 'fr-CA' ? 'page' : undefined} href="/about?lang=fr-CA">FR</Link>
-    </nav>
-  )
 }
 
 export function AboutPageContent({ page, locale }: AboutPageContentProps) {
@@ -36,9 +26,8 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
   if (!page) {
     return (
       <main id="main-content" className="container about-page" lang={locale}>
-        <LanguageLinks locale={locale} />
         <p className="empty-state" role="status">
-          {locale === 'fr-CA' ? 'Le contenu de cette page est indisponible pour le moment.' : 'This page content is currently unavailable.'}
+          This page content is currently unavailable.
         </p>
       </main>
     )
@@ -48,7 +37,6 @@ export function AboutPageContent({ page, locale }: AboutPageContentProps) {
     <main id="main-content" className="container about-page" lang={locale}>
       <div className="about-page-topline">
         <span className="eyebrow">{page.seo?.metaTitle || page.title}</span>
-        {/*<LanguageLinks locale={locale} />*/}
       </div>
 
       <header className="page-intro">

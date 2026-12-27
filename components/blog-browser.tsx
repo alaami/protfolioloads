@@ -66,6 +66,10 @@ export function BlogBrowser({ posts }: { posts: BlogPost[] }) {
             </Link>
           ))}
         </div>
+      ) : posts.length === 0 ? (
+        <p className="empty-state" role="status">
+          No published articles yet. <Link href="/blog/no-articles">View journal status</Link>
+        </p>
       ) : (
         <p className="empty-state" role="status">No articles match that search. Try another topic or phrase.</p>
       )}

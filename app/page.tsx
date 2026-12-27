@@ -16,7 +16,7 @@ export default async function HomePage() {
     <main id="main-content">
       <section className="container hero" aria-labelledby="hero-title">
         <div>
-          <p className="eyebrow font-mono">Independent development · Ontario, Canada</p>
+          <p className="eyebrow font-mono">Independent development · Canada</p>
           <h1 className="font-serif" id="hero-title">Thoughtful software, <em>built to move you forward.</em></h1>
           <p className="hero-copy">
             Loadstar Tech partners with ambitious teams to design and build useful web and mobile products—from the first conversation to the details that make them last.
@@ -82,8 +82,8 @@ export default async function HomePage() {
         <section aria-labelledby="journal-title" className="section">
           <div className="container">
             <div className="section-heading">
-              <div><p className="eyebrow font-mono">From the journal</p><h2 id="journal-title">Ideas from the work.</h2></div>
-              <Link className="text-link" href="/blog">Visit the journal <span aria-hidden="true">↗</span></Link>
+              <div><p className="eyebrow font-mono">From the blog</p><h2 id="journal-title">Ideas from the work.</h2></div>
+              <Link className="text-link" href="/blog">Visit the blog <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="article-grid">
               {posts.map((post) => (

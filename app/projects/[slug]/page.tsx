@@ -23,6 +23,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = await getPortfolioProject(slug)
   if (!project) notFound()
 
+  const blocks = project.blocks ?? []
+  const prjInfoBlock = blocks[2]?.servicecards.length
+    ? blocks[2]
+    : blocks.find((block) => block.servicecards.length)
+
   return (
     <main id="main-content" className="container">
       <header className="article-header">
@@ -32,12 +37,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </header>
       <div className="detail-layout">
         <article className="prose"><Content markdown={project.body} /></article>
-        <aside aria-label="Project details" className="detail-aside">
-          <p className="mono-label">Role</p>
-          <p>{project.role || 'Product development'}</p>
-          {project.stack.length ? <><p className="mono-label">Focus</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></> : null}
-          <Link className="text-link" href="/portfolio">← Back to selected work</Link>
-        </aside>
+        <div className="about-sidebar">
+          <aside aria-label="Project details" className="detail-aside">
+            <p>{project.role || 'Product development'}</p>
+            {project.stack.length ? <><p className="mono-label">Focus</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></> : null}
+            <Link className="text-link" href="/portfolio">← Back to selected work</Link>
+          </aside>
+          {prjInfoBlock && prjInfoBlock.servicecards.length > 0 && (
+            <aside className="about-contact-panel">
+              {prjInfoBlock.title && <h2>{prjInfoBlock.title}</h2>}
+              <ul>
+                {prjInfoBlock.servicecards.map((service, index) => (
+                  <li key={`${service.title}-${index}`}>
+                    <strong>{service.title}</strong>
+                    {service.description && <p>{service.description}</p>}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </div>
       </div>
     </main>
   )

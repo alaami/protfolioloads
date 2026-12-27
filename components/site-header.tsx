@@ -3,13 +3,15 @@ import { getNavigationItems } from '@/lib/site-content'
 
 export async function SiteHeader() {
   const links = getNavigationItems()
+  const imageUrl = "/lslogo.svg";
 
   return (
     <header className="site-header">
       <div className="header-inner">
         <Link aria-label="Loadstar Tech home" className="brand" href="/">
-          <span aria-hidden="true" className="brand-mark">L</span>
-          <span>Loadstar Tech</span>
+          <img src={imageUrl} alt="Loadstar Tech" className="brand-logo" />
+          {/*<span aria-hidden="true" className="brand-mark">L</span>
+          <span>Loadstar Tech</span>*/}
         </Link>
         <nav aria-label="Main navigation" className="primary-nav">
           {links.map((link) => (

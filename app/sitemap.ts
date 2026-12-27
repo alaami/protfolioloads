@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getJournalPosts, getPortfolioProjects } from '@/lib/site-content'
 
+export const dynamic = 'force-static'
+
 const siteUrl = 'https://www.loadstartech.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

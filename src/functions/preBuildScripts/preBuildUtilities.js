@@ -33,7 +33,48 @@ function getBlockContent(blocks) {
         .join('\n\n')
 }
 
-async function fetchCollection(baseUrl, collection, populate) {
+function normalizeProjectBlocks(blocks) {
+    if (!Array.isArray(blocks)) return []
+
+    return blocks.map((block) => {
+        const blockData = getAttributes(block) || {}
+        const servicecards = Array.isArray(blockData.servicecard)
+            ? blockData.servicecard.flatMap((service) => {
+                const title = typeof service?.title === 'string' ? service.title.trim() : ''
+                return title
+                    ? [{ title, description: typeof service.description === 'string' ? service.description.trim() : '' }]
+                    : []
+            })
+            : []
+        const rawFiles = Array.isArray(blockData.files?.data)
+            ? blockData.files.data
+            : Array.isArray(blockData.files)
+                ? blockData.files
+                : []
+        const files = rawFiles.flatMap((file) => {
+            const asset = getAttributes(file) || {}
+            const url = typeof asset.url === 'string' ? asset.url.trim() : ''
+            if (!url) return []
+
+            return [{
+                url,
+                alternativeText: typeof asset.alternativeText === 'string' ? asset.alternativeText.trim() : '',
+                name: typeof asset.name === 'string' ? asset.name.trim() : '',
+                width: typeof asset.width === 'number' ? asset.width : undefined,
+                height: typeof asset.height === 'number' ? asset.height : undefined,
+            }]
+        })
+
+        return {
+            title: typeof blockData.title === 'string' ? blockData.title.trim() : '',
+            body: typeof blockData.body === 'string' ? blockData.body.trim() : '',
+            servicecards,
+            files,
+        }
+    })
+}
+
+async function fetchCollection(baseUrl, collection, populate, populateNestedBlocks = false) {
     const entries = []
     let page = 1
     let pageCount = 1
@@ -44,6 +85,7 @@ async function fetchCollection(baseUrl, collection, populate) {
         url.searchParams.set('pagination[page]', String(page))
         url.searchParams.set('pagination[pageSize]', '100')
         populate.forEach((value, index) => url.searchParams.set(`populate[${index}]`, value))
+        if (populateNestedBlocks) url.searchParams.set('populate[blocks][populate]', '*')
 
         const response = await fetch(url, { headers: getRequestHeaders() })
         const payload = await response.json().catch(() => null)
@@ -117,6 +159,7 @@ function normalizeProjects(entries) {
             client: typeof attributes.client === 'string' ? attributes.client : '',
             role: typeof attributes.role === 'string' ? attributes.role : '',
             stack: Array.isArray(attributes.stack) ? attributes.stack.filter((item) => typeof item === 'string') : tags,
+            blocks: normalizeProjectBlocks(attributes.blocks),
             body: getBlockContent(attributes.blocks),
         }
     }).filter((project) => project.slug && project.title)
@@ -158,7 +201,7 @@ async function preBuild() {
     const [menus, articles, projects] = await Promise.all([
         fetchCollection(baseUrl, 'menus', ['menu.Menu']),
         fetchCollection(baseUrl, 'articles', ['cover', 'category', 'blocks']),
-        fetchCollection(baseUrl, 'projects', ['image', 'cover', 'blocks.files', 'blocks.buttons']),
+        fetchCollection(baseUrl, 'projects', ['image', 'cover'], true),
     ])
 
   const data = {

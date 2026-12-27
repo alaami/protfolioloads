@@ -1,5 +1,6 @@
 import generatedContent from '@/src/app/blog/data/prebuild/data.json'
 import { cms } from '@/lib/cms'
+import type { StrapiPageBlock } from './strapi-pages'
 
 type JournalPost = {
   slug: string
@@ -18,6 +19,7 @@ type PortfolioProject = {
   client: string
   role: string
   stack: string[]
+  blocks: StrapiPageBlock[]
   body: string
 }
 
@@ -27,11 +29,15 @@ type NavigationItem = {
   href: string
 }
 
+type StrapiProject = Omit<PortfolioProject, 'blocks'> & {
+  blocks?: StrapiPageBlock[]
+}
+
 type StrapiContent = {
   source?: 'strapi' | 'v0-cms'
   navigation: NavigationItem[]
   articles: JournalPost[]
-  projects: PortfolioProject[]
+  projects: StrapiProject[]
 }
 
 const strapiContent = generatedContent as unknown as StrapiContent
@@ -70,7 +76,10 @@ export async function getJournalPost(slug: string): Promise<JournalPost | undefi
 
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
   if (useStrapiContent) {
-    return byDateDescending(strapiContent.projects)
+    return byDateDescending(strapiContent.projects.map((project) => ({
+      ...project,
+      blocks: project.blocks || [],
+    })))
   }
 
   const projects = await cms.getEntries('projects')
@@ -84,6 +93,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
       client: project.data.client || '',
       role: project.data.role || '',
       stack: project.data.stack || [],
+      blocks: project.data.blocks,
       body: project.body,
     })))
 }

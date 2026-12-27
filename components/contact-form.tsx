@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import type { ContactTopic } from '@/lib/contact-topics'
 
 const contactEmail = 'info@loadstartech.com'
 
-export function ContactForm() {
+export function ContactForm({ topics }: { topics: ContactTopic[] }) {
   const [draftReady, setDraftReady] = useState(false)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -44,9 +45,9 @@ export function ContactForm() {
         <span>What do you need help with?</span>
         <select defaultValue="" name="project-type">
           <option value="">Choose a topic</option>
-          <option value="Web application">Web application</option>
-          <option value="Mobile application">Mobile application</option>
-          <option value="Product strategy or UX">Product strategy or UX</option>
+          {topics.map((topic) => (
+            <option key={topic.id} value={topic.title}>{topic.title}</option>
+          ))}
           <option value="Something else">Something else</option>
         </select>
       </label>

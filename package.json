@@ -7,7 +7,6 @@
     "dev": "next dev --hostname 0.0.0.0",
     "prebuild": "node src/functions/preBuildScripts/preBuildProd.js",
     "build": "next build",
-    "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "cms": "v0-cms start --no-open --port 3030"
   },

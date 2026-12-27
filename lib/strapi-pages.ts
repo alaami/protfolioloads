@@ -20,11 +20,11 @@ export type StrapiPageBlock = {
   files: StrapiAsset[]
 }
 
-export type StrapiAboutPage = {
+export type StrapiPage<TBlock = StrapiPageBlock> = {
   title: string
   locale: string
   cover: StrapiAsset | null
-  blocks: StrapiPageBlock[]
+  blocks: TBlock[]
   seo: {
     metaTitle: string
     metaDescription: string
@@ -89,7 +89,19 @@ function normalizeBlock(value: unknown): StrapiPageBlock {
   }
 }
 
-function normalizePage(value: unknown, locale: string): StrapiAboutPage | null {
+type BlockNormalizer<TBlock> = (value: unknown) => TBlock
+
+function normalizePage(value: unknown, locale: string): StrapiPage | null
+function normalizePage<TBlock>(
+  value: unknown,
+  locale: string,
+  blockNormalizer: BlockNormalizer<TBlock>,
+): StrapiPage<TBlock> | null
+function normalizePage<TBlock>(
+  value: unknown,
+  locale: string,
+  blockNormalizer?: BlockNormalizer<TBlock>,
+): StrapiPage | StrapiPage<TBlock> | null {
   const page = recordOf(value)
   const pageLocale = stringValue(page.locale)
   const title = stringValue(page.title)
@@ -98,11 +110,10 @@ function normalizePage(value: unknown, locale: string): StrapiAboutPage | null {
   const seoRecord = recordOf(page.seo)
   const hasSeo = Object.keys(seoRecord).length > 0
 
-  return {
+  const normalizedPage = {
     title,
     locale: pageLocale || locale,
     cover: normalizeAsset(page.cover),
-    blocks: Array.isArray(page.blocks) ? page.blocks.map(normalizeBlock) : [],
     seo: hasSeo
       ? {
           metaTitle: stringValue(seoRecord.metaTitle),
@@ -112,6 +123,11 @@ function normalizePage(value: unknown, locale: string): StrapiAboutPage | null {
         }
       : null,
   }
+  const blocks = Array.isArray(page.blocks) ? page.blocks : []
+
+  return blockNormalizer
+    ? { ...normalizedPage, blocks: blocks.map(blockNormalizer) }
+    : { ...normalizedPage, blocks: blocks.map(normalizeBlock) }
 }
 
 function getBackendUrl() {
@@ -130,11 +146,24 @@ export function getStrapiAssetUrl(asset: StrapiAsset | null): string | null {
   }
 }
 
-export async function getAboutPage(locale: 'en-CA' | 'fr-CA'): Promise<StrapiAboutPage | null> {
+export function getStrapiPage(
+  pageName: string,
+  locale: 'en-CA' | 'fr-CA',
+): Promise<StrapiPage | null>
+export function getStrapiPage<TBlock>(
+  pageName: string,
+  locale: 'en-CA' | 'fr-CA',
+  blockNormalizer: BlockNormalizer<TBlock>,
+): Promise<StrapiPage<TBlock> | null>
+export async function getStrapiPage<TBlock>(
+  pageName: string,
+  locale: 'en-CA' | 'fr-CA',
+  blockNormalizer?: BlockNormalizer<TBlock>,
+): Promise<StrapiPage | StrapiPage<TBlock> | null> {
   const backendUrl = getBackendUrl()
   if (!backendUrl) return null
 
-  const url = new URL('/api/about', backendUrl)
+  const url = new URL(`/api/${encodeURIComponent(pageName)}`, backendUrl)
   url.searchParams.set('populate[blocks][populate]', '*')
   url.searchParams.set('populate[cover]', '*')
   url.searchParams.set('populate[seo]', '*')
@@ -154,9 +183,13 @@ export async function getAboutPage(locale: 'en-CA' | 'fr-CA'): Promise<StrapiAbo
   const entries = Array.isArray(data) ? data : data ? [data] : []
 
   for (const entry of entries) {
-    const page = normalizePage(entry, locale)
+    const page = blockNormalizer
+      ? normalizePage(entry, locale, blockNormalizer)
+      : normalizePage(entry, locale)
     if (page) return page
   }
 
   return null
 }
+
+export const getAboutPage = getStrapiPage
