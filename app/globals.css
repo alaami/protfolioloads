@@ -141,6 +141,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .prose a { color: var(--color-brand); text-decoration-thickness: 1px; }
 .prose blockquote { margin: 2rem 0; border-left: 3px solid var(--color-brand); padding-left: 1.25rem; color: var(--color-muted); }
 .prose img { max-width: 100%; height: auto; border-radius: 1rem; }
+.project-intro { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 7vw, 6rem) 3rem; }
+.project-intro:not(.has-cover) { grid-template-columns: 1fr; }
+.project-intro-copy h1 { max-width: 12ch; margin: 1rem 0; font-size: clamp(2.7rem, 6vw, 5.3rem); font-weight: 540; letter-spacing: -0.07em; line-height: 1; }
+.project-intro-copy .article-description { max-width: 38rem; margin: 0; color: var(--color-muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.65; }
+.project-cover { width: 100%; aspect-ratio: 1.28; margin: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-foreground) 10%, transparent); border-radius: 1.25rem; background: color-mix(in srgb, var(--color-brand) 10%, var(--color-background)); }
+.project-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .article-header { padding-block: clamp(4.5rem, 9vw, 7rem) 3rem; }
 .article-header h1 { max-width: 16ch; margin: 1rem 0; font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 540; letter-spacing: -0.07em; line-height: 1; }
 .article-description { max-width: 42rem; color: var(--color-muted); font-size: 1.15rem; }
@@ -188,6 +194,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .project-supporting-grid { grid-template-columns: 1fr; }
   .project-card-image { aspect-ratio: 1.65; }
   .approach-grid { grid-template-columns: 1fr; }
+  .project-intro { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 3rem; }
+  .project-cover { aspect-ratio: 1.45; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-aside { position: static; order: -1; }
   .about-hero { grid-template-columns: 1fr; gap: 0; }

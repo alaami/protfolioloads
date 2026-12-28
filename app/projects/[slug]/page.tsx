@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Content } from 'v0-cms/react'
+import { ProjectIntro } from '@/components/project-intro'
 import { getPortfolioProject, getPortfolioProjects } from '@/lib/site-content'
 
 export const dynamicParams = false
@@ -30,11 +31,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main id="main-content" className="container">
-      <header className="article-header">
-        <p className="eyebrow font-mono">Selected work · {project.client || 'Loadstar Tech'}</p>
-        <h1 className="font-serif">{project.title}</h1>
-        <p className="article-description">{project.description}</p>
-      </header>
+      <ProjectIntro project={{ ...project, markdown: project.body }} />
       <div className="detail-layout">
         <article className="prose"><Content markdown={project.body} /></article>
         <div className="about-sidebar">
