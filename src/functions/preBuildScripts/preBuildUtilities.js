@@ -145,12 +145,17 @@ function normalizeArticles(entries) {
     }).filter((article) => article.slug && article.title)
 }
 
-function normalizeProjects(entries) {
+function normalizeProjects(entries, baseUrl) {
     return entries.map((entry) => {
         const attributes = getAttributes(entry) || {}
+        const cover = getRelationAttributes(attributes.cover)
+        const coverUrl = typeof cover?.url === 'string' && cover.url
+            ? new URL(cover.url, baseUrl).toString()
+            : ''
         const tags = Array.isArray(attributes.tags)
             ? attributes.tags.map((tag) => typeof tag === 'string' ? tag : tag?.name).filter(Boolean)
             : []
+        const hasOrder = attributes.order !== undefined && attributes.order !== null && attributes.order !== '' && Number.isFinite(Number(attributes.order))
         return {
             slug: String(attributes.slug || ''),
             title: String(attributes.title || ''),
@@ -160,6 +165,8 @@ function normalizeProjects(entries) {
             role: typeof attributes.role === 'string' ? attributes.role : '',
             stack: Array.isArray(attributes.stack) ? attributes.stack.filter((item) => typeof item === 'string') : tags,
             blocks: normalizeProjectBlocks(attributes.blocks),
+            cover: coverUrl,
+            ...(hasOrder ? { order: Number(attributes.order) } : {}),
             body: getBlockContent(attributes.blocks),
         }
     }).filter((project) => project.slug && project.title)
@@ -208,7 +215,7 @@ async function preBuild() {
     source: 'strapi',
     navigation: normalizeNavigation(menus),
     articles: normalizeArticles(articles),
-    projects: normalizeProjects(projects),
+    projects: normalizeProjects(projects, baseUrl),
   }
 
     fs.mkdirSync(path.dirname(outputPath), { recursive: true })

@@ -21,6 +21,8 @@ type PortfolioProject = {
   stack: string[]
   blocks: StrapiPageBlock[]
   body: string
+  cover?: string
+  order?: number
 }
 
 type NavigationItem = {
@@ -76,10 +78,19 @@ export async function getJournalPost(slug: string): Promise<JournalPost | undefi
 
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
   if (useStrapiContent) {
-    return byDateDescending(strapiContent.projects.map((project) => ({
-      ...project,
-      blocks: project.blocks || [],
-    })))
+    return strapiContent.projects
+      .map((project) => ({
+        ...project,
+        blocks: project.blocks || [],
+      }))
+      .sort((a, b) => {
+        if (a.order !== undefined && b.order !== undefined && a.order !== b.order) {
+          return a.order - b.order
+        }
+        if (a.order !== undefined && b.order === undefined) return -1
+        if (a.order === undefined && b.order !== undefined) return 1
+        return b.date.localeCompare(a.date)
+      })
   }
 
   const projects = await cms.getEntries('projects')

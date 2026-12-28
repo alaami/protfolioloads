@@ -9,7 +9,11 @@ export default async function HomePage() {
     getJournalPosts(),
     getServices(),
   ])
-  const projects = allProjects.slice(0, 3)
+  const projects = allProjects.slice(0, 4)
+  const featuredProject = projects.find((project) => project.order === 0) ?? projects[0]
+  const supportingProjects = projects
+    .filter((project) => project.slug !== featuredProject?.slug)
+    .slice(0, 3)
   const posts = allPosts.slice(0, 2)
 
   return (
@@ -43,22 +47,50 @@ export default async function HomePage() {
             </div>
             <Link className="text-link" href="/portfolio">View all work <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
-                <div className="project-card-top">
-                  <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
-                  <span aria-hidden="true" className="text-link">↗</span>
-                </div>
-                <div>
-                  <p className="mono-label">{project.client || 'Product development'}</p>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
+          {featuredProject ? (
+            <div className="project-grid">
+              <Link
+                className={`project-featured${featuredProject.cover ? '' : ' project-featured-no-image'}`}
+                href={`/projects/${featuredProject.slug}`}
+              >
+                {featuredProject.cover ? (
+                  <img
+                    className="project-featured-image"
+                    src={featuredProject.cover}
+                    alt={featuredProject.title}
+                  />
+                ) : null}
+                <div className="project-featured-copy">
+                  <div className="project-card-top">
+                    <span className="project-featured-label">Priority project</span>
+                    <span aria-hidden="true" className="text-link">↗</span>
+                  </div>
+                  <p className="mono-label">{featuredProject.client || 'Product development'}</p>
+                  <h3>{featuredProject.title}</h3>
+                  <p>{featuredProject.description}</p>
+                  {featuredProject.stack?.length ? <ul className="tag-list">{featuredProject.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
                 </div>
               </Link>
-            ))}
-          </div>
+              {supportingProjects.length ? (
+                <div className="project-supporting-grid">
+                  {supportingProjects.map((project) => (
+                    <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
+                      {project.cover ? (
+                        <img className="project-card-image" src={project.cover} alt={project.title} />
+                      ) : null}
+                      <div className="project-card-copy">
+                        <p className="mono-label">{project.client || 'Product development'}</p>
+                        <h3>{project.title}</h3>
+                        <p>{project.description}</p>
+                        {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
+                      </div>
+                      <span aria-hidden="true" className="text-link">View project ↗</span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
 
