@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { HomeServices } from '@/components/home-services'
 import { getServices } from '@/lib/services'
 import { getJournalPosts, getPortfolioProjects } from '@/lib/site-content'
+import page from './services/page'
 
 export default async function HomePage() {
   const [allProjects, allPosts, services] = await Promise.all([
@@ -73,20 +74,24 @@ export default async function HomePage() {
               </Link>
               {supportingProjects.length ? (
                 <div className="project-supporting-grid">
-                  {supportingProjects.map((project) => (
-                    <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
-                      {project.cover ? (
-                        <img className="project-card-image" src={project.cover} alt={project.title} />
-                      ) : null}
-                      <div className="project-card-copy">
-                        <p className="mono-label">{project.client || 'Product development'}</p>
-                        <h3>{project.title}</h3>
-                        <p>{project.description}</p>
-                        {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
-                      </div>
-                      <span aria-hidden="true" className="text-link">View project ↗</span>
-                    </Link>
-                  ))}
+                  {supportingProjects.map((project) => {
+                    return (
+
+                      <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
+                        {project.cover ? (
+                          <img className="project-card-image" src={project.cover} alt={project.title} />
+                        ) : null}
+                        <div className="project-card-copy">
+                          <p className="mono-label">{project.client || 'Product development'}</p>
+                          <h3>{project.title}</h3>
+                          <p>{project.description}</p>
+                          {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
+                        </div>
+                        <span aria-hidden="true" className="text-link">View project ↗</span>
+                      </Link>
+                    )
+                  })
+                  }
                 </div>
               ) : null}
             </div>

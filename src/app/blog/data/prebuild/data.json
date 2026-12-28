@@ -76,7 +76,86 @@
           "files": []
         }
       ],
+      "cover": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1658444184/ecommerce_3563183_1920_30fc1572b6_eeee8d4958.jpg",
+      "order": 1,
       "body": "Most of the content we consume is moving to digital format, and many companies consume content online. Small businesses are looking for tools to help employees share documents securely.\n\n## The client\nOur client is an information technology support company well established. IT offers hosting services and computer infrastructure.\n\n## Objectif\nClient wants a web application that manage users’ subscription and payment.\n\n## About the Web application\n\nWeb applications provide information about products, list subscription plans and prices, create user profiles, have user dashboards, and manage subscriptions and payments. It also provides a content management system – CMS and a management dashboard for managing users and their subscriptions.\n\n![podcast-g7c9b70c51_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658978771/medium_podcast_g7c9b70c51_1920_28c1ccb63a.jpg)\n\n## Requirements\n- Managing Users \n- Managing Subscription\n- Managing Payment\n- Managing Content (CMS)\n- Displaying Plans\n- Displaying Information (Product, pricing, About-us…)\n- Sign In/Up users\n- Dashboard users Profiles\n- Administrator dashboard\n- Notification and reminders (Quota Limit)\n- User friendly interfaces \n- Contact form\n- Search form\n\n\n## Solution\n\nThe web application is a Single Page Application SPA that uses a serverless CMS application to mange the content, a user management Api, a subscription management Api, an identity management system, a payment Api. It also connected through an Api to the core back-end wich is a the Files sharing management System.\n\n![cloud-ga6376c0bd_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658978836/medium_cloud_ga6376c0bd_1920_8cc2224cbc.jpg)"
+    },
+    {
+      "slug": "task-manager",
+      "title": "Task Manager",
+      "description": "The task manager app will help people to get things done. The goal is to be able to complete the daily to-do list and manage all the important tasks.",
+      "date": "2026-12-28",
+      "client": "",
+      "role": "",
+      "stack": [],
+      "blocks": [
+        {
+          "title": "",
+          "body": "Most of people are overwhelm everyday with tasks. So, they need an app that allows them to write down notes about important tasks that need to be performed. \nThe task manager app will help people to get things done. The goal is to be able to complete the daily to-do list and manage all the important tasks.\nThis a personal project that I choose to strengthen my skills in mobile application development.\n## Goal\nManage ToDo list App.\n## About the App\nRegardless of the purpose of the tasks. The TaskManager app will help you get things done in an organized way, this app can be used for assignments (personal or professional), homework, hobbies, events and more. This app helps you collect, retain, organize, and remember all your upcoming tasks .\n\n## The research\nDuring my past interviews I have been asked about the way I managed my daily task. Whenever I start a new job, I looked for tools to make my daily task organized in order to establish priorities and deadlines, and follow up on advancement to ensure delivering my tasks on time. I’ve been looking for a tool that will be useful for my daily personal and professional tasks, then I came up with the idea of building a mobile app.\n## Requirements\n- Manaing Task (CRUD)\n- Organizing Tasks\n- Giving Priority\n- Deadlines and reminders\n- Easy to use and good design\n- Task Domain (personal and professional)\n- Tasks Category\n- Memorized Tasks\n\n## User research\nI used this approach to collect and  analyze  information received from real users. I started a user survey process to validate my assumptions.\n\n![assessment-g10b40b2db_1280.png](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872153/medium_assessment_g10b40b2db_1280_36b121dd01.png)\n\n- Do you write down your to do list?  \n- What do you think of managing tasks?\n- What do you use to manage tasks, an App or papers ? \n- What app do you use for To Do list and why?\n- What do you think about a To do App? What do you like to have as features?\n- How do you react when you get things done?\n- How do you react when you forget to do something?\n\n## Visual Design\n\nI usually make a prototype of each screen of my app. It helps building the application easy.\n\n## Clean Architecture\nThe goal of a clean architecture is  separation of concerns. This separation is achieved by splitting the app into layers. Each has at least one layer for business rules and one for interfaces. This architectural style creates apps that are easy to test, maintain, and evolve.\n\nsource: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html\n![clean.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872430/medium_clean_b3b4b4f7d8.jpg)",
+          "servicecards": [],
+          "files": []
+        },
+        {
+          "title": "",
+          "body": "",
+          "servicecards": [],
+          "files": [
+            {
+              "url": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1658894148/p3_e59bd29d59.png",
+              "alternativeText": "p3.png",
+              "name": "p3.png",
+              "width": 726,
+              "height": 1188
+            },
+            {
+              "url": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1658894148/p2_d011a06ca5.png",
+              "alternativeText": "p2.png",
+              "name": "p2.png",
+              "width": 720,
+              "height": 1179
+            },
+            {
+              "url": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1658894148/Screenshot_2022_07_26_234953_8b95173c0c.png",
+              "alternativeText": "Screenshot 2022-07-26 234953.png",
+              "name": "Screenshot 2022-07-26 234953.png",
+              "width": 715,
+              "height": 1188
+            }
+          ]
+        },
+        {
+          "title": "",
+          "body": "",
+          "servicecards": [],
+          "files": []
+        },
+        {
+          "title": "",
+          "body": "",
+          "servicecards": [
+            {
+              "title": "Project title",
+              "description": "SmartTask – Task Management Application"
+            },
+            {
+              "title": "Project type",
+              "description": "Mobile Application"
+            },
+            {
+              "title": "Role Title",
+              "description": "Founder"
+            },
+            {
+              "title": "Category",
+              "description": "Productivity & Task Management"
+            }
+          ],
+          "files": []
+        }
+      ],
+      "cover": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1798488780/todo_app_21396d0d4e.png",
+      "order": 1,
+      "body": "Most of people are overwhelm everyday with tasks. So, they need an app that allows them to write down notes about important tasks that need to be performed. \nThe task manager app will help people to get things done. The goal is to be able to complete the daily to-do list and manage all the important tasks.\nThis a personal project that I choose to strengthen my skills in mobile application development.\n## Goal\nManage ToDo list App.\n## About the App\nRegardless of the purpose of the tasks. The TaskManager app will help you get things done in an organized way, this app can be used for assignments (personal or professional), homework, hobbies, events and more. This app helps you collect, retain, organize, and remember all your upcoming tasks .\n\n## The research\nDuring my past interviews I have been asked about the way I managed my daily task. Whenever I start a new job, I looked for tools to make my daily task organized in order to establish priorities and deadlines, and follow up on advancement to ensure delivering my tasks on time. I’ve been looking for a tool that will be useful for my daily personal and professional tasks, then I came up with the idea of building a mobile app.\n## Requirements\n- Manaing Task (CRUD)\n- Organizing Tasks\n- Giving Priority\n- Deadlines and reminders\n- Easy to use and good design\n- Task Domain (personal and professional)\n- Tasks Category\n- Memorized Tasks\n\n## User research\nI used this approach to collect and  analyze  information received from real users. I started a user survey process to validate my assumptions.\n\n![assessment-g10b40b2db_1280.png](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872153/medium_assessment_g10b40b2db_1280_36b121dd01.png)\n\n- Do you write down your to do list?  \n- What do you think of managing tasks?\n- What do you use to manage tasks, an App or papers ? \n- What app do you use for To Do list and why?\n- What do you think about a To do App? What do you like to have as features?\n- How do you react when you get things done?\n- How do you react when you forget to do something?\n\n## Visual Design\n\nI usually make a prototype of each screen of my app. It helps building the application easy.\n\n## Clean Architecture\nThe goal of a clean architecture is  separation of concerns. This separation is achieved by splitting the app into layers. Each has at least one layer for business rules and one for interfaces. This architectural style creates apps that are easy to test, maintain, and evolve.\n\nsource: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html\n![clean.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1658872430/medium_clean_b3b4b4f7d8.jpg)"
     },
     {
       "slug": "single-sign-on-sso",
@@ -141,7 +220,52 @@
           "files": []
         }
       ],
+      "cover": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1685306712/registration_g9ca949668_1920_a2asug_5f9f35750e.jpg",
+      "order": 1,
       "body": "Single sign-on (SSO) makes it easier to centrally manage access to multiple accounts, web apps, and mobile apps, giving users  single sign-on access to all  assigned accounts and apps from one place. It permits users to tape one username and password to access multiple applications.\n\n![log-in-g71f205ba8_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1659133226/medium_log_in_g71f205ba8_1920_35e05b7460.jpg)\n\nThe projects consist in configuring and administering an access management solution and offering authentication (SSO) and an identity federation for the applications.\n\n## The client\nSmall, medium and large businesses.\n\n## Objectives\nUsers prompted for credentials once can access multiple applications \n\n-  Save time and effort \n-  Less passwords to remember. \n-  Prevent security attacks (phishing). \n-  Reduce operating costs \n-  Access control \n-  Granular audit \n-  Great user experience \n-  Fewer password recovery support tickets  \n \n \n![registration-g863050404_1920.jpg](https://res.cloudinary.com/dqpeytg0n/image/upload/v1659133386/medium_registration_g863050404_1920_b8d8262001.jpg)\n \n## Challenges\n- Single point of failure. Users will not be able to access the resource if it stops functioning. \n- If an authenticated user is granted access to multiple applications, their credentials may become available to other users for misuse. To better protect your credentials, SSO should be combined with other authentication methods.\n\nAbout the SSO Solution\n\nThe goal of this project is to realize the security benefits of user authentication and to strengthen authentication with the help of multi-factors. At the beginning of this project, some analysis from existing documents (architecture documents, studies, etc.). Then, I elaborated a plan  which consists in collecting information on each application to be migrated, in analyzing its documentation, in configuring the access management solution and in testing the migration as well as in realizing the documentation of the migration. To carry out this plan, templates are created to define the chosen approach (different phases of the plan), to collect information on the applications to be migrated and to document the different stages of the migration and the tests. \n\nFor some applications recommendation documents are elaborated to propose alternatives solutions, their impacts and recommended solutions. I developed access managment services on the application side to adapt the applications to this solution."
+    },
+    {
+      "slug": "clever-task",
+      "title": "CleverTask",
+      "description": "CleverTask is a productivity application designed to simplify daily task organization and time management. It addresses the challenge of managing multiple responsibilities by providing a centralized platform to create, organize, prioritize, and track tasks.",
+      "date": "2026-12-28",
+      "client": "",
+      "role": "",
+      "stack": [],
+      "blocks": [
+        {
+          "title": "",
+          "body": "# CleverTask  – Task Management Application\n\n## 1. Project overview\n\nCleverTask is a task management application designed to help individuals organize their daily activities, manage priorities, track progress, and stay productive. The application provides a centralized platform where users can create tasks, set deadlines, organize activities into categories, and monitor their progress through a simple and intuitive interface.\n\n## 2. Problem statement\n\nManaging multiple tasks and responsibilities can become overwhelming, especially when users rely on scattered notes, reminders, or different applications.\nThe main problem: Users need a simple and centralized solution to organize their tasks, manage their time, and improve productivity.\n\n## 3. Proposed solution\nSmartTask provides an easy-to-use task management system that allows users to:\n- Create, edit, and delete tasks.\n- Set task deadlines and reminders.\n- Assign priorities (High, Medium, Low).\n- Organize tasks into categories or projects.\n- Track completed and pending tasks.\n- View tasks by day, week, or status.\n- Monitor productivity through a dashboard.\n## 4. Key features\nDashboard\nOverview of pending, completed, and upcoming tasks.\nTask Management\nCreate, update, organize, and complete tasks.\nPriority & Deadlines\nTask Tracking\nTrack progress through different task statuses.\n\n## 5. Development process\nResearch: Identified common task organization and productivity challenges.\nPlanning: Defined application requirements and core functionalities.\nUI/UX Design: Created wireframes and designed an intuitive interface.\nDevelopment: Implemented task creation, editing, deletion, categorization, and tracking.\nTesting: Tested functionality, responsiveness, and usability.\n\n## 6. Expected outcome and impact\nThe application aims to:\n- Improve personal organization.\n- Reduce forgotten tasks and missed deadlines.\n- Make daily planning easier.\n- Help users focus on high-priority activities.\n- Provide better visibility into productivity and progress",
+          "servicecards": [],
+          "files": []
+        },
+        {
+          "title": "",
+          "body": "",
+          "servicecards": [
+            {
+              "title": "Project title",
+              "description": "CleverTask – Task Management Application"
+            },
+            {
+              "title": "Project type",
+              "description": "Mobile Application"
+            },
+            {
+              "title": "Role Title",
+              "description": "Founder"
+            },
+            {
+              "title": "Founder",
+              "description": "Productivity & Task Management"
+            }
+          ],
+          "files": []
+        }
+      ],
+      "cover": "https://res.cloudinary.com/dqpeytg0n/image/upload/v1798488780/todo_app_21396d0d4e.png",
+      "order": 0,
+      "body": "# CleverTask  – Task Management Application\n\n## 1. Project overview\n\nCleverTask is a task management application designed to help individuals organize their daily activities, manage priorities, track progress, and stay productive. The application provides a centralized platform where users can create tasks, set deadlines, organize activities into categories, and monitor their progress through a simple and intuitive interface.\n\n## 2. Problem statement\n\nManaging multiple tasks and responsibilities can become overwhelming, especially when users rely on scattered notes, reminders, or different applications.\nThe main problem: Users need a simple and centralized solution to organize their tasks, manage their time, and improve productivity.\n\n## 3. Proposed solution\nSmartTask provides an easy-to-use task management system that allows users to:\n- Create, edit, and delete tasks.\n- Set task deadlines and reminders.\n- Assign priorities (High, Medium, Low).\n- Organize tasks into categories or projects.\n- Track completed and pending tasks.\n- View tasks by day, week, or status.\n- Monitor productivity through a dashboard.\n## 4. Key features\nDashboard\nOverview of pending, completed, and upcoming tasks.\nTask Management\nCreate, update, organize, and complete tasks.\nPriority & Deadlines\nTask Tracking\nTrack progress through different task statuses.\n\n## 5. Development process\nResearch: Identified common task organization and productivity challenges.\nPlanning: Defined application requirements and core functionalities.\nUI/UX Design: Created wireframes and designed an intuitive interface.\nDevelopment: Implemented task creation, editing, deletion, categorization, and tracking.\nTesting: Tested functionality, responsiveness, and usability.\n\n## 6. Expected outcome and impact\nThe application aims to:\n- Improve personal organization.\n- Reduce forgotten tasks and missed deadlines.\n- Make daily planning easier.\n- Help users focus on high-priority activities.\n- Provide better visibility into productivity and progress"
     }
   ]
 }

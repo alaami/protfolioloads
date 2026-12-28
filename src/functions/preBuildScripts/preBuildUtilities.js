@@ -12,7 +12,7 @@ function getAttributes(entry) {
 }
 
 function getRelationAttributes(relation) {
-    return getAttributes(relation?.data)
+    return getAttributes(relation?.data ?? relation)
 }
 
 function toDate(value) {
@@ -84,8 +84,12 @@ async function fetchCollection(baseUrl, collection, populate, populateNestedBloc
         url.searchParams.set('locale', locale)
         url.searchParams.set('pagination[page]', String(page))
         url.searchParams.set('pagination[pageSize]', '100')
-        populate.forEach((value, index) => url.searchParams.set(`populate[${index}]`, value))
-        if (populateNestedBlocks) url.searchParams.set('populate[blocks][populate]', '*')
+        if (populateNestedBlocks) {
+            populate.forEach((value) => url.searchParams.set(`populate[${value}]`, '*'))
+            url.searchParams.set('populate[blocks][populate]', '*')
+        } else {
+            populate.forEach((value, index) => url.searchParams.set(`populate[${index}]`, value))
+        }
 
         const response = await fetch(url, { headers: getRequestHeaders() })
         const payload = await response.json().catch(() => null)

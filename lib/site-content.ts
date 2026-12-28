@@ -100,6 +100,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
       slug: project.slug,
       title: project.title,
       description: project.data.description,
+      cover: project.data.cover || undefined,
       date: String(project.data.date),
       client: project.data.client || '',
       role: project.data.role || '',

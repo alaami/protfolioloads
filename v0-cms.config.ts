@@ -36,6 +36,7 @@ export default defineConfig({
       schema: defaultSchema.extend({
         description: z.string().min(1),
         date: z.string().min(1),
+        cover: z.string().optional(),
         client: z.string().optional(),
         role: z.string().optional(),
         stack: z.array(z.string()).default([]),
