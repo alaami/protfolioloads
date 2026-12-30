@@ -35,11 +35,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div className="detail-layout">
         <article className="prose"><Content markdown={project.body} /></article>
         <div className="about-sidebar">
-          <aside aria-label="Project details" className="detail-aside">
-            <p>{project.role || 'Product development'}</p>
-            {project.stack.length ? <><p className="mono-label">Focus</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></> : null}
-            <Link className="text-link" href="/portfolio">← Back to selected work</Link>
-          </aside>
           {prjInfoBlock && prjInfoBlock.servicecards.length > 0 && (
             <aside className="about-contact-panel">
               {prjInfoBlock.title && <h2>{prjInfoBlock.title}</h2>}
@@ -53,6 +48,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </ul>
             </aside>
           )}
+          <aside aria-label="Project details" className="detail-aside">
+            {project.stack.length ? <><p className="mono-label">Focus</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></> : null}
+            <Link className="text-link" href="/portfolio">← Back to selected work</Link>
+          </aside>
         </div>
       </div>
     </main>

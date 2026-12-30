@@ -86,7 +86,7 @@ async function fetchCollection(baseUrl, collection, populate, populateNestedBloc
         url.searchParams.set('pagination[pageSize]', '100')
         if (populateNestedBlocks) {
             populate.forEach((value) => url.searchParams.set(`populate[${value}]`, '*'))
-            url.searchParams.set('populate[blocks][populate]', '*')
+           // url.searchParams.set('populate[blocks][populate]', '*')
         } else {
             populate.forEach((value, index) => url.searchParams.set(`populate[${index}]`, value))
         }
@@ -153,8 +153,12 @@ function normalizeProjects(entries, baseUrl) {
     return entries.map((entry) => {
         const attributes = getAttributes(entry) || {}
         const cover = getRelationAttributes(attributes.cover)
+        const image = getRelationAttributes(attributes.image)
         const coverUrl = typeof cover?.url === 'string' && cover.url
             ? new URL(cover.url, baseUrl).toString()
+            : ''
+        const imageUrl = typeof image?.url === 'string' && image.url
+            ? new URL(image.url, baseUrl).toString()
             : ''
         const tags = Array.isArray(attributes.tags)
             ? attributes.tags.map((tag) => typeof tag === 'string' ? tag : tag?.name).filter(Boolean)
@@ -170,8 +174,11 @@ function normalizeProjects(entries, baseUrl) {
             stack: Array.isArray(attributes.stack) ? attributes.stack.filter((item) => typeof item === 'string') : tags,
             blocks: normalizeProjectBlocks(attributes.blocks),
             cover: coverUrl,
+            image: imageUrl,
             ...(hasOrder ? { order: Number(attributes.order) } : {}),
             body: getBlockContent(attributes.blocks),
+            category: String(getRelationAttributes(attributes.category)?.name || attributes.categoryName),
+            blocks: normalizeProjectBlocks(attributes.blocks),
         }
     }).filter((project) => project.slug && project.title)
 }
@@ -212,7 +219,7 @@ async function preBuild() {
     const [menus, articles, projects] = await Promise.all([
         fetchCollection(baseUrl, 'menus', ['menu.Menu']),
         fetchCollection(baseUrl, 'articles', ['cover', 'category', 'blocks']),
-        fetchCollection(baseUrl, 'projects', ['image', 'cover'], true),
+        fetchCollection(baseUrl, 'projects', ['image', 'cover', 'category', 'blocks' ], true),
     ])
 
   const data = {

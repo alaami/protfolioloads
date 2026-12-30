@@ -7,8 +7,12 @@ export const metadata: Metadata = {
   description: 'A selection of Loadstar Tech web, mobile and product development projects.',
 }
 
+
 export default async function PortfolioPage() {
   const projects = await getPortfolioProjects()
+  const featuredProject = projects.find((project) => project.order === 0) ?? projects[0]
+  const supportingProjects = projects.filter((project) => project.slug !== featuredProject?.slug)
+  const displayProjects = featuredProject ? [featuredProject, ...supportingProjects] : []
 
   return (
     <main id="main-content" className="container">
@@ -18,14 +22,26 @@ export default async function PortfolioPage() {
         <p>A closer look at the challenges, choices and craft behind a selection of web and mobile projects.</p>
       </header>
       <section aria-label="Selected projects" className="section" style={{ paddingTop: 0 }}>
-        {projects.length ? (
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <Link className="project-card" href={`/projects/${project.slug}`} key={project.slug}>
-                <div className="project-card-top"><span className="project-index">{String(index + 1).padStart(2, '0')}</span><span aria-hidden="true" className="text-link">↗</span></div>
-                <div>
-                  <p className="mono-label">{project.client || 'Product development'}</p>
-                  <h2>{project.title}</h2>
+        {displayProjects.length ? (
+          <div className="portfolio-project-list">
+            {displayProjects.map((project, index) => (
+              <Link
+                className={`project-card portfolio-project-row${index === 0 ? ' portfolio-project-row-featured' : ''}${project.cover ? '' : ' portfolio-project-row-no-image'}${index % 2 === 0 ? ' portfolio-project-row-image-right' : ' portfolio-project-row-image-left'}`}
+                href={`/projects/${project.slug}`}
+                key={project.slug}
+              >
+                {project.cover ? (
+                  <figure className="project-cover portfolio-project-cover">
+                    <img src={project.cover} alt={project.title} />
+                  </figure>
+                ) : null}
+                <div className="project-card-copy">
+                  <div className="project-card-top">
+                    <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span aria-hidden="true" className="text-link">↗</span>
+                  </div>
+                  <p className="mono-label">{project.category || 'Product development'}</p>
+                  <h3>{project.title}</h3>
                   <p>{project.description}</p>
                   {project.stack?.length ? <ul className="tag-list">{project.stack.map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
                 </div>

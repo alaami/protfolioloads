@@ -41,6 +41,7 @@ export default defineConfig({
         role: z.string().optional(),
         stack: z.array(z.string()).default([]),
         blocks: z.array(projectBlockSchema).default([]),
+        category: z.string().min(1),
       }),
     }),
   },

@@ -62,11 +62,7 @@ export default async function HomePage() {
                   />
                 ) : null}
                 <div className="project-featured-copy">
-                  <div className="project-card-top">
-                    <span className="project-featured-label">Priority project</span>
-                    <span aria-hidden="true" className="text-link">↗</span>
-                  </div>
-                  <p className="mono-label">{featuredProject.client || 'Product development'}</p>
+                  <p className="mono-label">{featuredProject.category || 'Product development'}</p>
                   <h3>{featuredProject.title}</h3>
                   <p>{featuredProject.description}</p>
                   {featuredProject.stack?.length ? <ul className="tag-list">{featuredProject.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}
@@ -82,7 +78,7 @@ export default async function HomePage() {
                           <img className="project-card-image" src={project.cover} alt={project.title} />
                         ) : null}
                         <div className="project-card-copy">
-                          <p className="mono-label">{project.client || 'Product development'}</p>
+                          <p className="mono-label">{project.category || 'Product development'}</p>
                           <h3>{project.title}</h3>
                           <p>{project.description}</p>
                           {project.stack?.length ? <ul className="tag-list">{project.stack.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul> : null}

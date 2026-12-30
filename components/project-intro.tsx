@@ -3,6 +3,7 @@ type ProjectIntroProps = {
   description: string
   client: string
   cover?: string
+  image?: string
   markdown: string
 }
 
@@ -20,8 +21,8 @@ function safeImageSource(source?: string) {
 
 export function ProjectIntro({ project }: { project: ProjectIntroProps }) {
   const markdownImage = project.markdown.match(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/)
-  const imageSource = safeImageSource(project.cover) || safeImageSource(markdownImage?.[2])
-  const imageAlt = project.cover
+  const imageSource = safeImageSource(project.image) || safeImageSource(markdownImage?.[2])
+  const imageAlt = project.image
     ? `Cover image for ${project.title}`
     : markdownImage?.[1].trim() || `Cover image for ${project.title}`
 

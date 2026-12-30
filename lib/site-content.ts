@@ -23,6 +23,7 @@ type PortfolioProject = {
   body: string
   cover?: string
   order?: number
+  category?: string
 }
 
 type NavigationItem = {
@@ -77,11 +78,12 @@ export async function getJournalPost(slug: string): Promise<JournalPost | undefi
 }
 
 export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
+  
   if (useStrapiContent) {
     return strapiContent.projects
       .map((project) => ({
         ...project,
-        blocks: project.blocks || [],
+        //blocks: project.blocks || [],
       }))
       .sort((a, b) => {
         if (a.order !== undefined && b.order !== undefined && a.order !== b.order) {
@@ -100,6 +102,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
       slug: project.slug,
       title: project.title,
       description: project.data.description,
+      image: project.data.image || undefined,
       cover: project.data.cover || undefined,
       date: String(project.data.date),
       client: project.data.client || '',
@@ -107,6 +110,7 @@ export async function getPortfolioProjects(): Promise<PortfolioProject[]> {
       stack: project.data.stack || [],
       blocks: project.data.blocks,
       body: project.body,
+      category: project.data.category
     })))
 }
 
